@@ -220,7 +220,7 @@ const translations: Record<"EN" | "GR", TranslationTexts> = {
     projectConversAiType: "AI Automation Platform",
     projectConversAiDesc: "A conversion-focused AI landing page design for an intelligent conversational assistant. Unifying comments and DMs from TikTok, Instagram, WhatsApp, SMS, and email to streamline B2C customer engagement and CRM lead capture.",
     projectConversAiCta: "View Live Site",
-    workDateConversAi: "June - July 2026",
+    workDateConversAi: "July 2026",
     
     project2Badge: "In Progress",
     project2Title: "The Cheat Day",
@@ -373,7 +373,7 @@ const translations: Record<"EN" | "GR", TranslationTexts> = {
     projectConversAiType: "AI Automation Platform",
     projectConversAiDesc: "Μια σελίδα υποδοχής (landing page) με εστίαση στις μετατροπές για έναν έξυπνο βοηθό συνομιλίας. Ενοποιεί σχόλια και DMs από TikTok, Instagram, WhatsApp, SMS και email για τη βελτιστοποίηση της αλληλεπίδρασης με B2C πελάτες και την καταγραφή leads στο CRM.",
     projectConversAiCta: "Δείτε το Live Site",
-    workDateConversAi: "Ιούνιος - Ιούλιος 2026",
+    workDateConversAi: "Ιούλιος 2026",
     
     project2Badge: "Σε Εξέλιξη",
     project2Title: "The Cheat Day",
