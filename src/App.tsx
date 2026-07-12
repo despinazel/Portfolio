@@ -74,6 +74,13 @@ interface TranslationTexts {
   project1Desc: string;
   project1Cta: string;
   
+  projectConversAiBadge: string;
+  projectConversAiTitle: string;
+  projectConversAiType: string;
+  projectConversAiDesc: string;
+  projectConversAiCta: string;
+  workDateConversAi: string;
+  
   project2Badge: string;
   project2Title: string;
   project2Type: string;
@@ -207,6 +214,13 @@ const translations: Record<"EN" | "GR", TranslationTexts> = {
     project1Type: "Mobile App",
     project1Desc: "An end-to-end case study on designing an all-in-one mobile solution that helps pet owners track medical history, manage symptoms, conect with other pet owners and access local resources effortlessly.",
     project1Cta: "View Case Study",
+    
+    projectConversAiBadge: "Live Project",
+    projectConversAiTitle: "ConverSAI",
+    projectConversAiType: "AI Automation Platform",
+    projectConversAiDesc: "A conversion-focused AI landing page design for an intelligent conversational assistant. Unifying comments and DMs from TikTok, Instagram, WhatsApp, SMS, and email to streamline B2C customer engagement and CRM lead capture.",
+    projectConversAiCta: "View Live Site",
+    workDateConversAi: "June - July 2026",
     
     project2Badge: "In Progress",
     project2Title: "The Cheat Day",
@@ -353,6 +367,13 @@ const translations: Record<"EN" | "GR", TranslationTexts> = {
     project1Type: "Mobile App",
     project1Desc: "Μια ολοκληρωμένη μελέτη περίπτωσης σχετικά με το σχεδιασμό μιας all-in-one λύσης για κινητά που βοηθά τους ιδιοκτήτες κατοικιδίων να παρακολουθούν το ιατρικό ιστορικό, να διαχειρίζονται τα συμπτώματα, να συνδέονται με άλλους ιδιοκτήτες και να έχουν εύκολη πρόσβαση σε τοπικούς πόρους.",
     project1Cta: "Δείτε το Case Study",
+    
+    projectConversAiBadge: "Live Project",
+    projectConversAiTitle: "ConverSAI",
+    projectConversAiType: "AI Automation Platform",
+    projectConversAiDesc: "Μια σελίδα υποδοχής (landing page) με εστίαση στις μετατροπές για έναν έξυπνο βοηθό συνομιλίας. Ενοποιεί σχόλια και DMs από TikTok, Instagram, WhatsApp, SMS και email για τη βελτιστοποίηση της αλληλεπίδρασης με B2C πελάτες και την καταγραφή leads στο CRM.",
+    projectConversAiCta: "Δείτε το Live Site",
+    workDateConversAi: "Ιούνιος - Ιούλιος 2026",
     
     project2Badge: "Σε Εξέλιξη",
     project2Title: "The Cheat Day",
@@ -547,6 +568,25 @@ export default function App() {
   const [projectFilter, setProjectFilter] = useState<"all" | "completed" | "in-progress">("all");
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const fluffyCardRef = React.useRef<HTMLDivElement>(null);
+  const [fluffyCardHeight, setFluffyCardHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (activeView === "work") {
+      const handleResize = () => {
+        if (fluffyCardRef.current) {
+          setFluffyCardHeight(fluffyCardRef.current.offsetHeight);
+        }
+      };
+      const timer = setTimeout(handleResize, 150);
+      window.addEventListener("resize", handleResize);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener("resize", handleResize);
+      };
+    }
+  }, [activeView, projectFilter]);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<boolean>(false);
   const [showResume, setShowResume] = useState(false);
   const [showContact, setShowContact] = useState(false);
@@ -1012,48 +1052,84 @@ export default function App() {
                   </button>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
                   {/* Project Card 1: Completed Case study */}
                   <div 
                     onClick={() => { setActiveView("fluffy-care"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                    className="group bg-surface-container-low p-8 rounded-2xl border border-outline-variant tonal-elevation transition-all hover:-translate-y-2 hover:shadow-xl hover:border-pet-teal block cursor-pointer"
+                    className="group bg-surface-container-low p-8 rounded-2xl border border-outline-variant tonal-elevation transition-all hover:-translate-y-2 hover:shadow-xl hover:border-pet-teal block cursor-pointer flex flex-col justify-between"
                   >
-                    <div className="flex justify-between items-start mb-6">
-                      <div className="w-12 h-12 bg-pet-teal/10 rounded-xl flex items-center justify-center text-pet-teal">
-                        <span className="material-symbols-outlined text-3xl">pets</span>
+                    <div>
+                      <div className="flex justify-between items-start mb-6">
+                        <div className="w-12 h-12 bg-pet-teal/10 rounded-xl flex items-center justify-center text-pet-teal">
+                          <span className="material-symbols-outlined text-3xl">pets</span>
+                        </div>
+                        <span className="px-3 py-1 bg-emerald-600 text-pure-white font-bold text-xs rounded-full uppercase tracking-wider">
+                          {t.project1Badge}
+                        </span>
                       </div>
-                      <span className="px-3 py-1 bg-emerald-600 text-pure-white font-bold text-xs rounded-full uppercase tracking-wider">
-                        {t.project1Badge}
-                      </span>
+                      <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-1 group-hover:text-pet-teal transition-colors">{t.project1Title}</h3>
+                      <p className="text-xs uppercase font-extrabold text-secondary tracking-wider mb-4">{t.project1Type}</p>
+                      
+                      <p className="text-sm text-on-surface-variant font-sans leading-relaxed mb-6">
+                        {t.project1Desc}
+                      </p>
                     </div>
-                    <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-1 group-hover:text-pet-teal transition-colors">{t.project1Title}</h3>
-                    <p className="text-xs uppercase font-extrabold text-secondary tracking-wider mb-4">{t.project1Type}</p>
                     
-                    <p className="text-sm text-on-surface-variant font-sans leading-relaxed mb-6">
-                      {t.project1Desc}
-                    </p>
-                    
-                    <div className="flex items-center text-pet-teal font-bold text-xs uppercase tracking-wide">
+                    <div className="flex items-center text-pet-teal font-bold text-xs uppercase tracking-wide mt-auto pt-4 border-t border-outline-variant/30">
                       {t.project1Cta} <span className="material-symbols-outlined ml-1.5 text-base">open_in_new</span>
                     </div>
                   </div>
 
-                  {/* Project Card 2: In Progress */}
-                  <div className="bg-surface-container-low p-8 rounded-2xl border border-outline-variant tonal-elevation cursor-default">
-                    <div className="flex justify-between items-start mb-6">
-                      <div className="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center text-orange-600 border border-orange-500/20 shadow-sm">
-                        <span className="material-symbols-outlined text-3xl">fastfood</span>
+                  {/* Project Card 2: ConversAI (Live Project) */}
+                  <div 
+                    onClick={() => { window.open("https://conversai-ten.vercel.app/", "_blank"); }}
+                    className="group bg-surface-container-low p-8 rounded-2xl border border-outline-variant tonal-elevation transition-all hover:-translate-y-2 hover:shadow-xl hover:border-pet-teal block cursor-pointer flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex justify-between items-start mb-6">
+                        <div className="w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                          <span className="material-symbols-outlined text-3xl">forum</span>
+                        </div>
+                        <span className="px-3 py-1 bg-indigo-600 text-pure-white font-bold text-xs rounded-full uppercase tracking-wider">
+                          {t.projectConversAiBadge}
+                        </span>
                       </div>
-                      <span className="px-3 py-1 bg-amber-500 text-pure-white font-bold text-xs rounded-full uppercase tracking-wider">
-                        {t.project2Badge}
-                      </span>
+                      <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-1 group-hover:text-pet-teal transition-colors">{t.projectConversAiTitle}</h3>
+                      <p className="text-xs uppercase font-extrabold text-secondary tracking-wider mb-4">{t.projectConversAiType}</p>
+                      
+                      <p className="text-sm text-on-surface-variant font-sans leading-relaxed mb-6">
+                        {t.projectConversAiDesc}
+                      </p>
                     </div>
-                    <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-1">{t.project2Title}</h3>
-                    <p className="text-xs uppercase font-extrabold text-secondary tracking-wider mb-4">{t.project2Type}</p>
                     
-                    <p className="text-sm text-on-surface-variant font-sans leading-relaxed">
-                      {t.project2Desc}
-                    </p>
+                    <div className="flex items-center text-pet-teal font-bold text-xs uppercase tracking-wide mt-auto pt-4 border-t border-outline-variant/30">
+                      {t.projectConversAiCta} <span className="material-symbols-outlined ml-1.5 text-base">open_in_new</span>
+                    </div>
+                  </div>
+
+                  {/* Project Card 3: In Progress */}
+                  <div className="bg-surface-container-low p-8 rounded-2xl border border-outline-variant tonal-elevation cursor-default flex flex-col justify-between">
+                    <div>
+                      <div className="flex justify-between items-start mb-6">
+                        <div className="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center text-orange-600 border border-orange-500/20 shadow-sm">
+                          <span className="material-symbols-outlined text-3xl">fastfood</span>
+                        </div>
+                        <span className="px-3 py-1 bg-amber-500 text-pure-white font-bold text-xs rounded-full uppercase tracking-wider">
+                          {t.project2Badge}
+                        </span>
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-1">{t.project2Title}</h3>
+                      <p className="text-xs uppercase font-extrabold text-secondary tracking-wider mb-4">{t.project2Type}</p>
+                      
+                      <p className="text-sm text-on-surface-variant font-sans leading-relaxed mb-6">
+                        {t.project2Desc}
+                      </p>
+                    </div>
+                    
+                    <div className="w-full pt-4 border-t border-outline-variant/30 flex items-center gap-2 text-xs font-bold text-orange-700 mt-auto">
+                      <span className="material-symbols-outlined text-sm">lock</span>
+                      <span className="capitalize">In Development</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1196,6 +1272,7 @@ export default function App() {
               {/* Card 1: Completed Case Study (Fluffy Care) */}
               {(projectFilter === "all" || projectFilter === "completed") && (
                 <div 
+                  ref={fluffyCardRef}
                   onClick={() => { setActiveView("fluffy-care"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                   onMouseMove={handleMouseMove}
                   style={{
@@ -1252,7 +1329,67 @@ export default function App() {
                 </div>
               )}
 
-              {/* Card 2: Web E-Commerce Platform (In Progress) */}
+              {/* Card 2: ConversAI (Live Project) */}
+              {(projectFilter === "all" || projectFilter === "completed") && (
+                <div 
+                  onClick={() => { window.open("https://conversai-ten.vercel.app/", "_blank"); }}
+                  onMouseMove={handleMouseMove}
+                  style={{
+                    "--mouse-x": `${mousePos.x}px`,
+                    "--mouse-y": `${mousePos.y}px`,
+                    ...(fluffyCardHeight && window.innerWidth >= 768 ? { height: `${fluffyCardHeight}px` } : {})
+                  } as React.CSSProperties}
+                  className="group col-span-1 w-full md:col-span-12 bg-white rounded-3xl border border-outline-variant shadow-sm hover:shadow-xl hover:border-pet-teal transition-all duration-300 overflow-hidden text-left flex flex-col md:flex-row relative cursor-pointer"
+                >
+                  {/* Image section */}
+                  <div className="w-full md:w-1/2 aspect-[4/3] md:aspect-auto overflow-hidden relative bg-surface-subtle self-stretch">
+                    <img 
+                      src="/assets/conversai_mockup.png"
+                      alt="ConversAI Automation Platform Preview" 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" 
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+
+                  {/* Content section */}
+                  <div className="w-full md:w-1/2 p-8 md:p-10 flex flex-col justify-between items-start gap-6">
+                    <div>
+                      <div className="flex justify-between items-center w-full mb-4">
+                        <span className="px-3 py-1 bg-indigo-600 text-pure-white font-bold text-xs rounded-full uppercase tracking-wider">
+                          {t.projectConversAiBadge}
+                        </span>
+                        <div className="w-9 h-9 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-600">
+                          <span className="material-symbols-outlined text-xl">forum</span>
+                        </div>
+                      </div>
+
+                      <h3 className="text-2xl md:text-3xl font-extrabold text-on-surface mb-2 tracking-tight group-hover:text-pet-teal transition-colors font-sans">
+                        {t.projectConversAiTitle}
+                      </h3>
+                      <p className="text-xs font-extrabold text-pet-teal uppercase tracking-wider mb-4">
+                        {t.projectConversAiType}
+                      </p>
+                      <p className="text-sm md:text-base text-on-surface-variant font-sans leading-relaxed">
+                        {t.projectConversAiDesc}
+                      </p>
+                    </div>
+
+                    <div className="w-full pt-4 border-t border-outline-variant flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-medium text-on-surface-variant">
+                      <div className="flex items-center gap-2">
+                        <span className="material-symbols-outlined text-sm text-pet-teal col-span-3">calendar_today</span>
+                        <span>{t.workDateConversAi}</span>
+                      </div>
+                      
+                      <div className="text-pet-teal font-bold uppercase tracking-wider flex items-center gap-1.5 hover:underline group-hover:translate-x-1 transition-transform">
+                        <span>{t.projectConversAiCta}</span>
+                        <span className="material-symbols-outlined text-sm">open_in_new</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Card 3: Web E-Commerce Platform (In Progress) */}
               {(projectFilter === "all" || projectFilter === "in-progress") && (
                 <div 
                   className="col-span-1 w-full md:col-span-12 bg-white rounded-3xl border border-outline-variant shadow-sm p-8 md:p-10 flex flex-col justify-between items-start text-left gap-6 transition-all duration-300"
