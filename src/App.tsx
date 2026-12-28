@@ -910,11 +910,11 @@ export default function App() {
                 </div>
                 
                 {/* Portrait Graphic representation */}
-                <div className="hidden md:flex w-full md:w-1/2 mt-8 md:mt-0 justify-center items-end self-stretch">
-                  <div className="relative w-[60%] sm:w-[45%] md:w-full max-w-[240px] md:max-w-md flex items-end mx-auto">
+                <div className="hidden md:flex w-full md:w-1/2 mt-8 md:-mt-12 justify-center items-start self-stretch">
+                  <div className="relative w-[60%] sm:w-[45%] md:w-full max-w-[240px] md:max-w-md flex items-start mx-auto">
                     <img 
                       alt="Professional portrait of Despoina Zelelidou" 
-                      className="relative z-10 w-full h-auto object-contain block align-bottom m-0 p-0" 
+                      className="relative z-10 w-full h-auto object-contain block m-0 p-0" 
                       src="/assets/crop pofile photo withoud background.png"
                       referrerPolicy="no-referrer"
                     />
