@@ -539,6 +539,12 @@ const getToolIcon = (tool: string) => {
           referrerPolicy="no-referrer"
         />
       );
+    case "Higgsfield":
+      return (
+        <div className="w-full h-full rounded-full bg-black text-white flex items-center justify-center font-extrabold text-lg md:text-xl tracking-tight select-none">
+          H
+        </div>
+      );
     default:
       return null;
   }
@@ -856,9 +862,9 @@ export default function App() {
         {activeView === "home" ? (
           <>
             {/* HERO SECTION */}
-            <section className="min-h-0 md:min-h-[819px] flex items-stretch px-6 md:px-12 pt-12 pb-0 hero-gradient max-w-full relative overflow-hidden">
+            <section className="min-h-0 md:min-h-[600px] flex items-stretch px-6 md:px-12 pt-4 md:pt-6 pb-0 hero-gradient max-w-full relative overflow-hidden">
               <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center md:items-stretch justify-between w-full gap-8 text-left flex-1 self-stretch">
-                <div className="w-full md:w-1/2 space-y-6 flex flex-col justify-start pt-12 md:pt-[140px] pb-12 md:pb-0">
+                <div className="w-full md:w-1/2 space-y-6 flex flex-col justify-start pt-4 md:pt-10 pb-12 md:pb-8">
                   <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-extrabold text-text-primary leading-[1.2] tracking-tight">
                     {t.heroGreeting}<span className="text-pet-teal">{t.heroHighlight}</span>{t.heroQualityText}
                   </h1>
@@ -1018,8 +1024,8 @@ export default function App() {
                       }}
                     >
                       {[
-                        "Figma", "Gemini AI", "Google Stitch", "Google AI studio", "Antigravity", "GitHub",
-                        "Figma", "Gemini AI", "Google Stitch", "Google AI studio", "Antigravity", "GitHub"
+                        "Figma", "Gemini AI", "Google Stitch", "Google AI studio", "Antigravity", "GitHub", "Higgsfield",
+                        "Figma", "Gemini AI", "Google Stitch", "Google AI studio", "Antigravity", "GitHub", "Higgsfield"
                       ].map((tool, idx) => (
                         <div key={`${tool}-${idx}`} className="flex flex-col items-center gap-3 group shrink-0">
                           <div className="w-16 h-16 md:w-20 md:h-20 bg-white dark:bg-surface-container-high border border-outline-variant hover:border-pet-teal hover:scale-110 transition-all duration-300 rounded-full flex items-center justify-center p-1.5 md:p-2 shadow-sm hover:shadow-md aspect-square shrink-0">
